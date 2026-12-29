@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-iibnCKC4IP19'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>進度追蹤平台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231E4A55' d='M7.2 3.6C9.6 2.4 14.4 2.2 16.8 3.4C19.6 4.8 21.4 8.2 21.2 11.6C21 15.4 19 19 15.6 20.4C12.6 21.6 8.4 21.2 5.8 19.2C3.4 17.4 2.6 13.8 3 10.8C3.4 7.6 4.8 4.8 7.2 3.6Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<style>body{margin:0;background:#F6F4EE;color:#2B2B26;font:16px/1.75 "Noto Sans TC",system-ui,sans-serif}p{max-width:30em;margin:14vh auto;padding:0 24px}</style>
+</head>
+<body><p></p>
+<script nonce="iibnCKC4IP19">
+(function () {
+// 這一頁只是入口：畫面和資料都在後端，連結裡的代碼對了才會送過來。拿過的畫面留在這台瀏覽器，下次直接用
+const API = 'https://script.google.com/macros/s/AKfycbxCnTBYEgArX78pdwiVtBgVaYtmAkf7cuHhVcmQh7OQnxFC9WYJftUHpuTAoU6uK7rn/exec', BOX = 'pvpage', OLD = typeof DecompressionStream !== 'function', k = (/^#k=([\w-]{16,60})(?=&|$)/.exec(location.hash) || [])[1] || '';
+const say = t => { document.querySelector('p').textContent = t; };
+addEventListener('hashchange', () => location.reload());
+if (!k) return say('請用管考窗口傳給你的入口連結打開。連結後面那一段是鑰匙，少了就進不來。');
+const ask = async (f, a) => { let r; try { r = await (await fetch(API, { method: 'POST', body: JSON.stringify({ f: f, a: a }) })).json(); } catch (e) { throw new Error('連不上，等一下再重新整理。'); } if (r.e) throw new Error(r.e); return r.v; };
+let c = null, seen = false, busy = false; try { const s = localStorage.getItem(BOX) || '', i = s.indexOf('|'); if (i > 0) c = { v: s.slice(0, i), h: s.slice(i + 1) }; } catch (e) { }
+const drop = all => { c = null; try { Object.keys(localStorage).filter(x => x === BOX || (all && /^pv1/.test(x))).forEach(x => localStorage.removeItem(x)); } catch (e) { } }, bad = e => /連結不能用/.test(e.message);
+const get = async () => { // 拿最新的畫面；和手上的一樣，後端只回版本
+  const r = await ask('page', [k, c ? c.v : '', OLD]); if (!r.z && !r.h) return false;
+  c = { v: r.v, h: r.h || await new Response(new Blob([Uint8Array.from(atob(r.z), x => x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text() };
+  try { localStorage.setItem(BOX, c.v + '|' + c.h); } catch (e) { } return true;
+};
+const see = v => { // v 是後端現在的版本：不一樣就先拿回來放著，重新整理就會換上
+  seen = true; if (busy || (c && v === c.v)) return; busy = true;
+  get().then(n => { const m = document.getElementById('mv'); if (!n || !m) return; m.innerHTML = '平台剛改版，<a href="">重新整理</a>就會換上。'; m.firstElementChild.onclick = e => { e.preventDefault(); location.reload(); }; m.hidden = false; }).catch(e => { if (bad(e)) drop(true); }).then(() => { busy = false; });
+};
+const put = s => { // 換成平台的畫面
+  const d = new DOMParser().parseFromString(c.h, 'text/html'), o = d.querySelector('script'), x = document.createElement('script'); if (!o) throw new Error('畫面沒有讀完整，請重新整理。');
+  window.PV = { api: API, k: k, s: s, see: see }; x.nonce = 'iibnCKC4IP19'; x.textContent = o.textContent; o.remove();
+  document.title = d.title; document.querySelector('style').replaceWith(...d.querySelectorAll('head style')); document.body.textContent = ''; document.body.append(...d.body.childNodes); document.body.append(x);
+  setTimeout(() => { if (!seen) see(''); }, 10000);
+};
+if (c) try { return put(); } catch (e) { drop(); }
+say('讀取資料中，第一次大約要幾秒鐘。');
+Promise.all([get(), OLD ? undefined : ask('fresh', [k, '']).catch(() => undefined)]).then(a => put(a[1])).catch(e => { drop(bad(e)); say(e.message); });
+})();
+</script>
+</body>
+</html>
