@@ -5,7 +5,7 @@
  * 條款上要守住的事（Google Maps Platform 條款 3.2.3、Map Tiles API 政策）：
  *   - 不能和別家的地圖並排或放在一起，所以只在「單張」用；
  *     路名改用 Google 自己的，不疊國土測繪中心的電子地圖路名。
- *   - 要標「Google Maps」和 Google 給的圖資來源，不能被蓋住，也要和別家的來源分開。
+ *   - 要放 Google Maps 官方標誌（google-maps.svg，不可改圖，高 16 到 19）和 Google 給的圖資來源，不能被蓋住，也要和別家的來源分開。
  *   - 不存圖、不預抓圖。
  *
  * map.js 是打包過的檔，裡面只有幾個地方接到這裡（搜尋 gG 就找得到）。
@@ -112,12 +112,12 @@ export function googleLayer(L, { pane, roads, failed }) {
         layer.options.maxNativeZoom = top;
         if (map.getZoom() > Math.min(was, top)) { layer.redraw(); return true; }
       }
-    } catch { /* 來源問不到時，左下角的 Google Maps 還在 */ }
+    } catch { /* 來源問不到時，左下角的 Google Maps 標誌還在 */ }
   }
   const later = () => { clearTimeout(timer); timer = setTimeout(ask, 400); };
 
   const mark = L.control({ position: 'bottomleft' }), src = L.control({ position: 'bottomright' });
-  mark.onAdd = () => { const d = L.DomUtil.create('div', 'gmark'); d.textContent = 'Google Maps'; d.translate = false; return d; };
+  mark.onAdd = () => { const d = L.DomUtil.create('img', 'gmark'); d.src = 'google-maps.svg'; d.alt = 'Google Maps'; return d; };
   src.onAdd = () => { credit = L.DomUtil.create('div', 'gsrc'); return credit; };
   layer.on('add', () => {
     gone = false; mark.addTo(layer._map); src.addTo(layer._map);

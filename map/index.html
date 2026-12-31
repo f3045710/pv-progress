@@ -2,11 +2,11 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://wmts.nlsc.gov.tw https://tile.googleapis.com data: blob:; connect-src https://wmts.nlsc.gov.tw https://tile.googleapis.com https://earth-search.aws.element84.com https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://wmts.nlsc.gov.tw https://tile.googleapis.com data: blob:; connect-src https://wmts.nlsc.gov.tw https://tile.googleapis.com https://earth-search.aws.element84.com https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>底圖對照地圖</title>
-<link rel="stylesheet" href="map.css?4e212cea">
+<link rel="stylesheet" href="map.css?d47a05f0">
 </head>
 <body>
 <header id="top">
@@ -43,6 +43,6 @@
 <form id="gform"><label for="gk">Google 金鑰</label><input id="gk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="gnote" role="status" hidden></p><div class="row"><button>存起來，換成 Google</button><button id="gdrop" type="button">移除金鑰</button></div></form>
 <p>還沒有金鑰的話，可以先<a id="gopen" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps">用 Google 地圖開這個位置</a>。</p></dialog>
 <noscript>這一頁要開 JavaScript 才能看地圖。</noscript>
-<script type="module" src="map.js?4e212cea"></script>
+<script type="module" src="map.js?d47a05f0"></script>
 </body>
 </html>
