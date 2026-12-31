@@ -2,11 +2,11 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://wmts.nlsc.gov.tw data: blob:; connect-src https://wmts.nlsc.gov.tw https://earth-search.aws.element84.com https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://wmts.nlsc.gov.tw https://tile.googleapis.com data: blob:; connect-src https://wmts.nlsc.gov.tw https://tile.googleapis.com https://earth-search.aws.element84.com https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>底圖對照地圖</title>
-<link rel="stylesheet" href="map.css?ba702ef2">
+<link rel="stylesheet" href="map.css?4e212cea">
 </head>
 <body>
 <header id="top">
@@ -34,11 +34,15 @@
     <fieldset><legend>疊在上面</legend><label id="oL"><input type="checkbox" data-o="land" checked> 土地範圍</label><label><input type="checkbox" data-o="EMAP2"> 路名</label><label><input type="checkbox" data-o="LANDSECT"> 段的界線</label><label><input type="checkbox" data-o="LAND_OPENDATA"> 公有土地</label></fieldset>
     <div id="here"><p>地圖中間：<span id="ll"></span><br><span id="tm"></span></p><button id="copy" type="button">複製坐標</button></div>
     <div><p>用別的網站看同一個地方</p><div class="row" id="outs"></div></div>
-    <div id="about"><p>空照圖：內政部國土測繪中心。同一張照片常放在好幾個年份，這裡合併成一項；照片上淡淡的數字是拍攝年。</p><p>衛星影像：Contains modified Copernicus Sentinel data，一格 10 到 20 公尺，放大會糊，每一天大約要下載 2 MB。</p><p>地籍和影像只供參考，不能當鑑界或完工的依據。這一頁只有地圖程式，不存任何東西；從別頁點進來的名稱和範圍放在網址 # 後面，只留在你的瀏覽器。你看的位置會送到上面兩個影像網站，衛星只送約 10 公里的大方格去查日期。</p></div>
+    <div id="about"><p>空照圖：內政部國土測繪中心。同一張照片常放在好幾個年份，這裡合併成一項；照片上淡淡的數字是拍攝年。</p><p>衛星影像：Contains modified Copernicus Sentinel data，一格 10 到 20 公尺，放大會糊，每一天大約要下載 2 MB。</p><p>Google 衛星圖：要貼自己的 Google 金鑰，只能單張看，圖上沒有附拍攝日期。選它的時候，你看的位置會送給 Google，並適用 <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google 地圖附加服務條款</a>和<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a>。</p><div class="row"><button id="gset" type="button">Google 金鑰</button></div><p>地籍和影像只供參考，不能當鑑界或完工的依據。這一頁只有地圖程式，除了你自己貼的 Google 金鑰會記在這個瀏覽器，不存任何東西；從別頁點進來的名稱和範圍放在網址 # 後面，只留在你的瀏覽器。你看的位置會送到國土測繪中心和衛星影像的網站，衛星只送約 10 公里的大方格去查日期。</p></div>
   </div>
 </section>
 <dialog id="list" aria-labelledby="lh"><div><h2 id="lh"></h2><button id="close" type="button">關閉</button></div><input id="q" type="search" aria-label="找名稱" placeholder="找名稱"><button id="all" type="button">全部一起看</button><ul id="ul"></ul></dialog>
+<dialog id="gbox" aria-labelledby="gh"><div><h2 id="gh">用 Google 衛星圖當底圖</h2><button id="gclose" type="button">關閉</button></div>
+<p>Google 規定要用自己申請的金鑰，才能把它的圖放進別的網頁。貼一次就好，只會存在這個瀏覽器，不會傳到 GitHub。</p>
+<form id="gform"><label for="gk">Google 金鑰</label><input id="gk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="gnote" role="status" hidden></p><div class="row"><button>存起來，換成 Google</button><button id="gdrop" type="button">移除金鑰</button></div></form>
+<p>還沒有金鑰的話，可以先<a id="gopen" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps">用 Google 地圖開這個位置</a>。</p></dialog>
 <noscript>這一頁要開 JavaScript 才能看地圖。</noscript>
-<script type="module" src="map.js?ba702ef2"></script>
+<script type="module" src="map.js?4e212cea"></script>
 </body>
 </html>
